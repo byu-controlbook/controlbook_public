@@ -1199,20 +1199,6 @@
       ctx.fillText("derivative estimate", 0, 0);
       ctx.restore();
 
-      ctx.fillStyle = "rgba(255,255,255,0.9)";
-      ctx.strokeStyle = "#dbe7ea";
-      drawRoundedRect(width - 344, 56, 302, 118, 8);
-      ctx.font = "13px sans-serif";
-      ctx.fillStyle = "#64748b";
-      ctx.fillText("slate dashed: true signal", width - 326, 78);
-      ctx.fillStyle = "#526047";
-      ctx.fillText("green-gray: noisy input signal", width - 326, 100);
-      ctx.fillStyle = "#7b5ea7";
-      ctx.fillText("purple dashed: true derivative", width - 326, 122);
-      ctx.fillStyle = "#d56b35";
-      ctx.fillText("orange: raw finite difference", width - 326, 144);
-      ctx.fillStyle = "#0e6d77";
-      ctx.fillText("teal: dirty derivative", width - 326, 166);
     };
     const simulateAntiWindup = ({ enabled, method, limit, ki }) => {
       const dt = 0.005;
@@ -1413,20 +1399,6 @@
       ctx.font = "13px sans-serif";
       ctx.fillStyle = "#526047";
       ctx.fillText("time (s)", plotRight - 56, height - 16);
-      ctx.fillStyle = "rgba(255,255,255,0.92)";
-      ctx.strokeStyle = "#dbe7ea";
-      drawCanvasRoundedRect(ctx, width - 368, 54, 326, 136, 8);
-      ctx.font = "13px sans-serif";
-      ctx.fillStyle = "#9aa7ad";
-      ctx.fillText("gray dashed: no anti-windup y, xI", width - 350, 78);
-      ctx.fillStyle = "#d56b35";
-      ctx.fillText("orange dashed: no-AW u_unsat", width - 350, 100);
-      ctx.fillStyle = "#0e6d77";
-      ctx.fillText("teal: selected controller / u_sat", width - 350, 122);
-      ctx.fillStyle = "#d56b35";
-      ctx.fillText("orange: selected u_unsat", width - 350, 144);
-      ctx.fillStyle = "#6f7f32";
-      ctx.fillText("green: selected integrator state", width - 350, 166);
     };
     const normalizeAdvancedActivityLayout = (activity) => {
       for (const element of activity.querySelectorAll("[class]")) {
@@ -6575,7 +6547,7 @@
       if (Object.keys(fallbackTargets).length) return fallbackTargets;
       const stepEl = activity.querySelector(`[data-dsa-step="${step}"]`);
       const targets = {};
-      for (const input of stepEl?.querySelectorAll("[data-dsa-input][data-dsa-accept]") || []) {
+      for (const input of stepEl?.querySelectorAll("[data-dsa-input][data-dsa-accept], [data-dsa-input][data-dsa-accept-number]") || []) {
         targets[input.dataset.dsaInput || ""] = String(input.dataset.dsaAccept || "")
           .split("|")
           .map((item) => item.trim())
@@ -6736,15 +6708,22 @@
             wrong.push(...introStepSetResult.wrong);
           } else {
             for (const [key, acceptedRaw] of Object.entries(targets)) {
-              const input = activity.querySelector(`[data-dsa-input="${key}"]`);
+              const stepEl = activity.querySelector(`[data-dsa-step="${step}"]`);
+              const input = stepEl?.querySelector(`[data-dsa-input="${key}"]`);
               const rawValue = input?.value || "";
               const value = normalizeSymbolic(rawValue);
               const accepted = acceptedRaw.map(normalizeSymbolic);
+              const numericTarget = Number(input?.dataset.dsaAcceptNumber);
+              const numericTolerance = Number(input?.dataset.dsaTolerance || 0);
+              const numericValue = Number(rawValue);
+              const numericMatch = Number.isFinite(numericTarget)
+                && Number.isFinite(numericValue)
+                && Math.abs(numericValue - numericTarget) <= numericTolerance;
               input?.classList.remove("is-correct", "is-wrong");
               if (!input || !value) {
                 missing.push(key);
                 input?.classList.add("is-wrong");
-              } else if (accepted.includes(value) || passesFlexibleIntroCheck(activity, key, rawValue)) {
+              } else if (accepted.includes(value) || numericMatch || passesFlexibleIntroCheck(activity, key, rawValue)) {
                 input.classList.add("is-correct");
               } else {
                 wrong.push(key);
@@ -6859,6 +6838,7 @@
       feedback.innerHTML = explainHtml
         ? `${base}<br><span class="quiz-explain-inline">${explainHtml}</span>`
         : base;
+      typesetMath(feedback);
     };
     const evaluateQuiz = (quiz, { fromSelection = false } = {}) => {
       const feedback = quiz.querySelector(".quiz-feedback");

@@ -355,6 +355,26 @@ pre {
   background: #f6fafb;
 }
 
+/* Keep syntax colors consistent across code examples in the interactive book. */
+pre.sourceCode code span.kw,
+pre.sourceCode code span.cf {
+  color: #064b75;
+  font-weight: 600;
+}
+
+pre.sourceCode code span.co {
+  color: #397351;
+  font-style: italic;
+}
+
+pre.sourceCode code span.st {
+  color: #9b3a33;
+}
+
+pre.sourceCode code span.fu {
+  color: #0e6d77;
+}
+
 blockquote {
   margin: 1.1rem 0;
   padding: 0.65rem 0.95rem;
@@ -2048,6 +2068,72 @@ blockquote {
   grid-template-columns: minmax(18rem, 32rem);
 }
 
+.ch10-dirty-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  margin: 0.65rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+}
+
+.ch10-dirty-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.ch10-dirty-legend .legend-swatch {
+  display: inline-block;
+  width: 1.25rem;
+  border-top: 3px solid;
+}
+
+.ch10-dirty-legend .true-signal,
+.ch10-dirty-legend .true-derivative {
+  border-top-style: dashed;
+}
+
+.ch10-dirty-legend .true-signal { border-color: #64748b; }
+.ch10-dirty-legend .noisy-signal { border-color: #526047; }
+.ch10-dirty-legend .true-derivative { border-color: #7b5ea7; }
+.ch10-dirty-legend .raw-derivative { border-color: #d56b35; }
+.ch10-dirty-legend .dirty-derivative { border-color: #0e6d77; }
+
+.ch10-aw-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  margin: 0.65rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+}
+
+.ch10-aw-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.ch10-aw-legend .legend-swatch {
+  display: inline-block;
+  flex: 0 0 1.25rem;
+  border-top: 3px solid;
+}
+
+.ch10-aw-legend .no-aw-baseline,
+.ch10-aw-legend .no-aw-control {
+  border-top-style: dashed;
+}
+
+.ch10-aw-legend .no-aw-baseline { border-color: #9aa7ad; }
+.ch10-aw-legend .no-aw-control,
+.ch10-aw-legend .selected-control { border-color: #d56b35; }
+.ch10-aw-legend .selected-controller { border-color: #0e6d77; }
+.ch10-aw-legend .selected-integrator { border-color: #6f7f32; }
+
 .ch10-anti-windup-controls {
   grid-template-columns: repeat(4, minmax(9rem, 1fr));
 }
@@ -2682,6 +2768,56 @@ blockquote {
 .advanced-control-label {
   display: inline-block;
   text-align: left;
+}
+
+.ch11-matrix-expression {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  white-space: nowrap;
+  font-family: "STIX Two Math", "Cambria Math", "Times New Roman", serif;
+  font-size: 1.05em;
+  font-weight: 600;
+}
+
+.ch11-inline-matrix {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: repeat(2, max-content);
+  align-items: center;
+  gap: 0.05em 0.55em;
+  margin: 0.05em 0.12em;
+  padding: 0.12em 0.42em;
+  vertical-align: middle;
+  color: #243d43;
+  font: 500 1rem/1.2 "STIX Two Math", "Cambria Math", "Times New Roman", serif;
+}
+
+.ch11-inline-matrix::before,
+.ch11-inline-matrix::after {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 0.28em;
+  border-color: currentColor;
+  border-style: solid;
+  content: "";
+}
+
+.ch11-inline-matrix::before {
+  left: 0;
+  border-width: 1.5px 0 1.5px 1.5px;
+  border-radius: 0.25em 0 0 0.25em;
+}
+
+.ch11-inline-matrix::after {
+  right: 0;
+  border-width: 1.5px 1.5px 1.5px 0;
+  border-radius: 0 0.25em 0.25em 0;
+}
+
+.ch11-inline-matrix-column {
+  grid-template-columns: max-content;
 }
 
 #observer-ch13-interactive-check .advanced-control-label {
