@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>controlbook_nb</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <script
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js"
+  type="text/javascript"></script>
+  <link rel="stylesheet" href="web/book.css?v=20260613c-16fe588f" />
+<!-- generated by scripts/split_html_chapters.py -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  let id;
+  try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { return; }
+  if (!id || document.getElementById(id)) return;
+  fetch("anchors.json")
+    .then((r) => (r.ok ? r.json() : null))
+    .then((map) => {
+      const file = map && map[id];
+      const here = location.pathname.split("/").pop() || "index.html";
+      if (file && file !== here) location.replace(file + location.hash);
+    })
+    .catch(() => {});
+});
+</script>
+</head>
+<body><span id="top"></span><div class="site-shell"><aside class="site-nav"><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="TOC">Contents</button><nav id="TOC" class="book-toc"><h2>Table of Contents</h2><ul><li class="toc-part"><a href="index.html">Preface</a></li><li class="toc-part"><a href="chapter-introduction.html#introduction">1. Introduction</a><ul><li class="toc-chapter"><a href="chapter-introduction.html#design-study-single-link-robot-arm">Design Study A: Single Link Robot Arm</a></li><li class="toc-chapter"><a href="chapter-introduction.html#design-study-pendulum-on-a-cart">Design Study B: Pendulum on a Cart</a></li><li class="toc-chapter"><a href="chapter-introduction.html#design-study-satellite-attitude-control">Design Study C: Satellite Attitude Control</a></li></ul></li><li class="toc-part"><a href="chapter-kinetic-energy-of-mechanical-systems.html#part:simulation_models">I Simulation Models</a><ul><li class="toc-chapter"><a href="chapter-kinetic-energy-of-mechanical-systems.html#kinetic-energy-of-mechanical-systems">2 Kinetic Energy</a></li><li class="toc-chapter"><a href="chapter-the-euler-lagrange-equations.html#the-euler-lagrange-equations">3 Euler-Lagrange</a></li></ul></li><li class="toc-part"><a href="chapter-equilibria-and-linearization.html#part:design_models">II Design Models</a><ul><li class="toc-chapter"><a href="chapter-equilibria-and-linearization.html#equilibria-and-linearization">4 Linearization</a></li><li class="toc-chapter"><a href="chapter-transfer-function-models.html#transfer-function-models">5 Transfer Functions</a></li><li class="toc-chapter"><a href="chapter-state-space-models.html#state-space-models">6 State-Space Models</a></li></ul></li><li class="toc-part"><a href="chapter-pole-placement-for-second-order-systems.html#part:PID">III PID Control Design</a><ul><li class="toc-chapter"><a href="chapter-pole-placement-for-second-order-systems.html#pole-placement-for-second-order-systems">7 Second-Order Systems</a></li><li class="toc-chapter"><a href="chapter-design-strategies-for-second-order-systems.html#design-strategies-for-second-order-systems">8 Second-Order Design</a></li><li class="toc-chapter"><a href="chapter-system-type-and-integrators.html#system-type-and-integrators">9 System Type and Integrators</a></li><li class="toc-chapter"><a href="chapter-digital-implementation-of-pid-controllers.html#digital-implementation-of-pid-controllers">10 Digital PID</a></li></ul></li><li class="toc-part"><a href="chapter-full-state-feedback.html#part:observer_based">IV Observer Based Control Design</a><ul><li class="toc-chapter"><a href="chapter-full-state-feedback.html#full-state-feedback">11 Full State Feedback</a></li><li class="toc-chapter"><a href="chapter-integrator-with-full-state-feedback.html#integrator-with-full-state-feedback">12 Full State with Integrators</a></li><li class="toc-chapter"><a href="chapter-observers.html#observers">13 Observers</a></li><li class="toc-chapter"><a href="chapter-disturbance-observers.html#disturbance-observers">14 Disturbance Observers</a></li></ul></li><li class="toc-part"><a href="chapter-frequency-response-of-lti-systems.html#part:loopshaping">V Loop-shaping Control Design</a><ul><li class="toc-chapter"><a href="chapter-frequency-response-of-lti-systems.html#frequency-response-of-lti-systems">15 Frequency Response</a></li><li class="toc-chapter"><a href="chapter-frequency-domain-specifications.html#frequency-domain-specifications">16 Frequency Specifications</a></li><li class="toc-chapter"><a href="chapter-stability-and-robustness-margins.html#stability-and-robustness-margins">17 Stability and Robustness Margins</a></li><li class="toc-chapter"><a href="chapter-compensator-design.html#compensator-design">18 Compensator Design</a></li></ul></li><li class="toc-part"><a href="chapter-design-study-mass-spring-damper.html#part:design_studies">VI Homework Problems</a><ul><li class="toc-chapter"><a href="chapter-design-study-mass-spring-damper.html#design-study-mass-spring-damper">D Design Study: Mass Spring Damper</a></li><li class="toc-chapter"><a href="chapter-design-study-block-on-beam.html#design-study-block-on-beam">E Design Study: Block on Beam</a></li><li class="toc-chapter"><a href="chapter-design-study-planar-vtol.html#design-study-planar-vtol">F Design Study: Planar VTOL</a></li></ul></li><li class="toc-part"><a href="chapter-appendices.html#appendices">Appendices</a><ul><li class="toc-chapter"><a href="#simulating-control-systems-using-python" class="is-active" aria-current="page">P.1 Simulating Control Systems in Python</a></li><li class="toc-chapter"><a href="chapter-simulating-control-systems-using-matlab.html#simulating-control-systems-using-matlab">P.2 Simulating Control Systems in MATLAB</a></li><li class="toc-chapter"><a href="chapter-simulating-control-systems-using-simulink.html#simulating-control-systems-using-simulink">P.3 Simulating Control Systems in Simulink</a></li><li class="toc-chapter"><a href="chapter-numerical-solutions-to-differential-equations.html#numerical-solutions-to-differential-equations">P.4 Numerical ODE Solvers</a></li><li class="toc-chapter"><a href="chapter-review-of-ordinary-differential-equations.html#review-of-ordinary-differential-equations">P.5 Differential Equations</a></li><li class="toc-chapter"><a href="chapter-root-locus.html#----root-locus">P.6 Root Locus</a></li><li class="toc-chapter"><a href="chapter-review-of-linear-algebra.html#review-of-linear-algebra">P.7 Linear Algebra</a></li></ul></li><li class="toc-part"><a href="chapter-bibliography.html#bibliography">Bibliography</a></li><li class="toc-part"><a href="chapter-index.html#index">Index</a></li></ul><p class="toc-fullbook"><a href="index-full.html" title="Loads the entire book on one page. It is slow to render; useful for searching the whole book.">Open whole book (one page)</a></p></nav></aside><main id="book-content"><h1 data-number="P.1" id="simulating-control-systems-using-python"><span class="header-section-number">P.1</span> Simulating Control Systems Using
+Python</h1>
+<p>This appendix presents a small, self-contained Python simulation of a
+feedback control system. The example keeps the model and PID controller
+generic. Its classes follow a modular pattern: the dynamics model owns
+the state and advances it one sample, the controller computes an input
+from a reference and measurement, the signal generator creates test
+signals, and the simulation runner collects histories for visualization.
+The code in this appendix is written locally for this example; it does
+not import the implementation files from the solutions repository.</p>
+<p>Consider the feedback system shown in
+Figure <a href="#fig:python_feedback_block_diagram" data-reference-type="ref"
+data-reference="fig:python_feedback_block_diagram">1.1</a>. The plant
+input is the sum of the controller output <span
+class="math inline">\(u(t)\)</span> and an external disturbance <span
+class="math inline">\(d(t)\)</span>. The measured output may also
+contain noise <span class="math inline">\(n(t)\)</span>.</p>
+<figure id="fig:python_feedback_block_diagram">
+<img loading="lazy" width="1031" height="481" src="app_python/figures/feedback_block_diagram.png"
+style="width:90.0%" alt="Block diagram of a general feedback system." />
+<figcaption aria-hidden="true"><span class="fig-number">Figure 1.1. </span>Block diagram of a general feedback
+system.</figcaption>
+</figure>
+<p>The example plant is described by <span
+class="math display">\[\tag{P.1.1}
+\ddot{y} + 2\dot{y} + 3 y = 4 u,\]</span> and the controller uses PID
+feedback, <span class="math display">\[
+u(t) = k_p (r(t)-y(t)) + k_i \int_{-\infty}^t (r(\tau)-y(\tau))\,d\tau -
+k_d \dot{y}.\]</span> The runnable script is listed first. It creates
+the model, controller, and signals, calls <code>run_simulation</code>,
+and passes the returned histories to the plotter.</p>
+<div class="sourceCode" id="cb24"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> dataPlotter <span class="im">import</span> DataPlotter</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> signalGenerator <span class="im">import</span> SignalGenerator</span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> systemController <span class="im">import</span> SystemController</span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> systemDynamics <span class="im">import</span> SystemDynamics</span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> run_simulation(system, controller, reference, disturbance, noise, t_end<span class="op">=</span><span class="fl">20.0</span>):</span>
+<span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;Run the controller and plant, then return time histories for plotting.&quot;&quot;&quot;</span></span>
+<span id="cb24-12"><a href="#cb24-12" aria-hidden="true" tabindex="-1"></a>    time <span class="op">=</span> np.arange(<span class="fl">0.0</span>, t_end <span class="op">+</span> system.Ts, system.Ts)</span>
+<span id="cb24-13"><a href="#cb24-13" aria-hidden="true" tabindex="-1"></a>    state_history <span class="op">=</span> []</span>
+<span id="cb24-14"><a href="#cb24-14" aria-hidden="true" tabindex="-1"></a>    state_estimate_history <span class="op">=</span> []</span>
+<span id="cb24-15"><a href="#cb24-15" aria-hidden="true" tabindex="-1"></a>    reference_history <span class="op">=</span> []</span>
+<span id="cb24-16"><a href="#cb24-16" aria-hidden="true" tabindex="-1"></a>    control_history <span class="op">=</span> []</span>
+<span id="cb24-17"><a href="#cb24-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-18"><a href="#cb24-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> index, sample_time <span class="kw">in</span> <span class="bu">enumerate</span>(time):</span>
+<span id="cb24-19"><a href="#cb24-19" aria-hidden="true" tabindex="-1"></a>        reference_value <span class="op">=</span> reference.square(sample_time)</span>
+<span id="cb24-20"><a href="#cb24-20" aria-hidden="true" tabindex="-1"></a>        measured_output <span class="op">=</span> system.h() <span class="op">+</span> noise.random(sample_time)</span>
+<span id="cb24-21"><a href="#cb24-21" aria-hidden="true" tabindex="-1"></a>        control, state_estimate <span class="op">=</span> controller.update_with_measurement(</span>
+<span id="cb24-22"><a href="#cb24-22" aria-hidden="true" tabindex="-1"></a>            np.array([reference_value]), measured_output</span>
+<span id="cb24-23"><a href="#cb24-23" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb24-24"><a href="#cb24-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-25"><a href="#cb24-25" aria-hidden="true" tabindex="-1"></a>        state_history.append(system.state.copy())</span>
+<span id="cb24-26"><a href="#cb24-26" aria-hidden="true" tabindex="-1"></a>        state_estimate_history.append(state_estimate.copy())</span>
+<span id="cb24-27"><a href="#cb24-27" aria-hidden="true" tabindex="-1"></a>        reference_history.append(reference_value)</span>
+<span id="cb24-28"><a href="#cb24-28" aria-hidden="true" tabindex="-1"></a>        control_history.append(control.copy())</span>
+<span id="cb24-29"><a href="#cb24-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-30"><a href="#cb24-30" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> index <span class="op">&lt;</span> <span class="bu">len</span>(time) <span class="op">-</span> <span class="dv">1</span>:</span>
+<span id="cb24-31"><a href="#cb24-31" aria-hidden="true" tabindex="-1"></a>            input_disturbance <span class="op">=</span> disturbance.step(sample_time)</span>
+<span id="cb24-32"><a href="#cb24-32" aria-hidden="true" tabindex="-1"></a>            system.update(control <span class="op">+</span> input_disturbance)</span>
+<span id="cb24-33"><a href="#cb24-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-34"><a href="#cb24-34" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (</span>
+<span id="cb24-35"><a href="#cb24-35" aria-hidden="true" tabindex="-1"></a>        time,</span>
+<span id="cb24-36"><a href="#cb24-36" aria-hidden="true" tabindex="-1"></a>        np.asarray(state_history),</span>
+<span id="cb24-37"><a href="#cb24-37" aria-hidden="true" tabindex="-1"></a>        np.asarray(state_estimate_history),</span>
+<span id="cb24-38"><a href="#cb24-38" aria-hidden="true" tabindex="-1"></a>        np.asarray(reference_history),</span>
+<span id="cb24-39"><a href="#cb24-39" aria-hidden="true" tabindex="-1"></a>        np.asarray(control_history),</span>
+<span id="cb24-40"><a href="#cb24-40" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb24-41"><a href="#cb24-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-42"><a href="#cb24-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-43"><a href="#cb24-43" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="va">__name__</span> <span class="op">==</span> <span class="st">&quot;__main__&quot;</span>:</span>
+<span id="cb24-44"><a href="#cb24-44" aria-hidden="true" tabindex="-1"></a>    sample_rate <span class="op">=</span> <span class="fl">0.01</span></span>
+<span id="cb24-45"><a href="#cb24-45" aria-hidden="true" tabindex="-1"></a>    system <span class="op">=</span> SystemDynamics(sample_rate<span class="op">=</span>sample_rate, alpha<span class="op">=</span><span class="fl">0.2</span>, seed<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb24-46"><a href="#cb24-46" aria-hidden="true" tabindex="-1"></a>    controller <span class="op">=</span> SystemController(sample_rate<span class="op">=</span>sample_rate)</span>
+<span id="cb24-47"><a href="#cb24-47" aria-hidden="true" tabindex="-1"></a>    reference <span class="op">=</span> SignalGenerator(amplitude<span class="op">=</span><span class="fl">0.5</span>, frequency<span class="op">=</span><span class="fl">0.05</span>)</span>
+<span id="cb24-48"><a href="#cb24-48" aria-hidden="true" tabindex="-1"></a>    disturbance <span class="op">=</span> SignalGenerator(amplitude<span class="op">=</span><span class="fl">0.2</span>)</span>
+<span id="cb24-49"><a href="#cb24-49" aria-hidden="true" tabindex="-1"></a>    noise <span class="op">=</span> SignalGenerator(amplitude<span class="op">=</span><span class="fl">0.01</span>, seed<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb24-50"><a href="#cb24-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-51"><a href="#cb24-51" aria-hidden="true" tabindex="-1"></a>    (</span>
+<span id="cb24-52"><a href="#cb24-52" aria-hidden="true" tabindex="-1"></a>        time,</span>
+<span id="cb24-53"><a href="#cb24-53" aria-hidden="true" tabindex="-1"></a>        state_history,</span>
+<span id="cb24-54"><a href="#cb24-54" aria-hidden="true" tabindex="-1"></a>        state_estimate_history,</span>
+<span id="cb24-55"><a href="#cb24-55" aria-hidden="true" tabindex="-1"></a>        reference_history,</span>
+<span id="cb24-56"><a href="#cb24-56" aria-hidden="true" tabindex="-1"></a>        control_history,</span>
+<span id="cb24-57"><a href="#cb24-57" aria-hidden="true" tabindex="-1"></a>    ) <span class="op">=</span> run_simulation(system, controller, reference, disturbance, noise)</span>
+<span id="cb24-58"><a href="#cb24-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-59"><a href="#cb24-59" aria-hidden="true" tabindex="-1"></a>    plotter <span class="op">=</span> DataPlotter()</span>
+<span id="cb24-60"><a href="#cb24-60" aria-hidden="true" tabindex="-1"></a>    plotter.plot(</span>
+<span id="cb24-61"><a href="#cb24-61" aria-hidden="true" tabindex="-1"></a>        time,</span>
+<span id="cb24-62"><a href="#cb24-62" aria-hidden="true" tabindex="-1"></a>        reference_history,</span>
+<span id="cb24-63"><a href="#cb24-63" aria-hidden="true" tabindex="-1"></a>        state_history,</span>
+<span id="cb24-64"><a href="#cb24-64" aria-hidden="true" tabindex="-1"></a>        state_estimate_history,</span>
+<span id="cb24-65"><a href="#cb24-65" aria-hidden="true" tabindex="-1"></a>        control_history,</span>
+<span id="cb24-66"><a href="#cb24-66" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb24-67"><a href="#cb24-67" aria-hidden="true" tabindex="-1"></a>    plt.show()</span></code></pre></div>
+<h2 data-number="P.1.1" id="system-dynamics"><span class="header-section-number">P.1.1</span> System Dynamics</h2>
+<p>Write the second-order equation as a first-order state-space model by
+defining <span class="math display">\[x =
+\begin{pmatrix}y\\\dot{y}\end{pmatrix}.\]</span> Then <span
+class="math display">\begin{align}
+\dot{x} &amp;= \begin{pmatrix}\dot{x}_1\\\dot{x}_2\end{pmatrix}
+= \begin{pmatrix}x_2\\-2x_2-3x_1+4u\end{pmatrix}
+\stackrel{\triangle}{=}f(x,u), \tag{P.1.3}\\
+y &amp;= x_1 \stackrel{\triangle}{=}h(x). \tag{P.1.4}
+\end{align}</span> The <code>SystemDynamics</code> class keeps the
+state and parameters together. Its <code>f</code> method evaluates the
+state derivative, <code>h</code> returns the measured output, and
+<code>update</code> saturates the plant input and advances the state
+with a fourth-order Runge–Kutta step.</p>
+<div class="sourceCode" id="cb25"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> SystemDynamics:</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;State-space model for yddot + a1*ydot + a0*y = b0*u.&quot;&quot;&quot;</span></span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, sample_rate, alpha<span class="op">=</span><span class="fl">0.2</span>, seed<span class="op">=</span><span class="va">None</span>):</span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.Ts <span class="op">=</span> sample_rate</span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.state <span class="op">=</span> np.array([<span class="fl">0.0</span>, <span class="fl">0.0</span>])</span>
+<span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.u_min <span class="op">=</span> <span class="op">-</span><span class="fl">1.0</span></span>
+<span id="cb25-11"><a href="#cb25-11" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.u_max <span class="op">=</span> <span class="fl">1.0</span></span>
+<span id="cb25-12"><a href="#cb25-12" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.rng <span class="op">=</span> np.random.default_rng(seed)</span>
+<span id="cb25-13"><a href="#cb25-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-14"><a href="#cb25-14" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.a0 <span class="op">=</span> <span class="va">self</span>.randomize_parameter(<span class="fl">3.0</span>, alpha)</span>
+<span id="cb25-15"><a href="#cb25-15" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.a1 <span class="op">=</span> <span class="va">self</span>.randomize_parameter(<span class="fl">2.0</span>, alpha)</span>
+<span id="cb25-16"><a href="#cb25-16" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.b0 <span class="op">=</span> <span class="va">self</span>.randomize_parameter(<span class="fl">4.0</span>, alpha)</span>
+<span id="cb25-17"><a href="#cb25-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-18"><a href="#cb25-18" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> randomize_parameter(<span class="va">self</span>, nominal_value, alpha):</span>
+<span id="cb25-19"><a href="#cb25-19" aria-hidden="true" tabindex="-1"></a>        scale <span class="op">=</span> <span class="va">self</span>.rng.uniform(<span class="fl">1.0</span> <span class="op">-</span> alpha, <span class="fl">1.0</span> <span class="op">+</span> alpha)</span>
+<span id="cb25-20"><a href="#cb25-20" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> nominal_value <span class="op">*</span> scale</span>
+<span id="cb25-21"><a href="#cb25-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-22"><a href="#cb25-22" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> f(<span class="va">self</span>, state, u):</span>
+<span id="cb25-23"><a href="#cb25-23" aria-hidden="true" tabindex="-1"></a>        <span class="co">&quot;&quot;&quot;Return the state derivative xdot = f(x, u).&quot;&quot;&quot;</span></span>
+<span id="cb25-24"><a href="#cb25-24" aria-hidden="true" tabindex="-1"></a>        y, ydot <span class="op">=</span> state</span>
+<span id="cb25-25"><a href="#cb25-25" aria-hidden="true" tabindex="-1"></a>        yddot <span class="op">=</span> <span class="op">-</span><span class="va">self</span>.a1 <span class="op">*</span> ydot <span class="op">-</span> <span class="va">self</span>.a0 <span class="op">*</span> y <span class="op">+</span> <span class="va">self</span>.b0 <span class="op">*</span> u</span>
+<span id="cb25-26"><a href="#cb25-26" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> np.array([ydot, yddot])</span>
+<span id="cb25-27"><a href="#cb25-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-28"><a href="#cb25-28" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> h(<span class="va">self</span>):</span>
+<span id="cb25-29"><a href="#cb25-29" aria-hidden="true" tabindex="-1"></a>        <span class="co">&quot;&quot;&quot;Return the measured output y = h(x).&quot;&quot;&quot;</span></span>
+<span id="cb25-30"><a href="#cb25-30" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> np.array([<span class="va">self</span>.state[<span class="dv">0</span>]])</span>
+<span id="cb25-31"><a href="#cb25-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-32"><a href="#cb25-32" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> update(<span class="va">self</span>, u):</span>
+<span id="cb25-33"><a href="#cb25-33" aria-hidden="true" tabindex="-1"></a>        <span class="co">&quot;&quot;&quot;Saturate the input and propagate the state one sample using RK4.&quot;&quot;&quot;</span></span>
+<span id="cb25-34"><a href="#cb25-34" aria-hidden="true" tabindex="-1"></a>        u <span class="op">=</span> <span class="bu">float</span>(np.asarray(u).reshape(<span class="op">-</span><span class="dv">1</span>)[<span class="dv">0</span>])</span>
+<span id="cb25-35"><a href="#cb25-35" aria-hidden="true" tabindex="-1"></a>        u <span class="op">=</span> np.clip(u, <span class="va">self</span>.u_min, <span class="va">self</span>.u_max)</span>
+<span id="cb25-36"><a href="#cb25-36" aria-hidden="true" tabindex="-1"></a>        x <span class="op">=</span> <span class="va">self</span>.state</span>
+<span id="cb25-37"><a href="#cb25-37" aria-hidden="true" tabindex="-1"></a>        k1 <span class="op">=</span> <span class="va">self</span>.f(x, u)</span>
+<span id="cb25-38"><a href="#cb25-38" aria-hidden="true" tabindex="-1"></a>        k2 <span class="op">=</span> <span class="va">self</span>.f(x <span class="op">+</span> <span class="fl">0.5</span> <span class="op">*</span> <span class="va">self</span>.Ts <span class="op">*</span> k1, u)</span>
+<span id="cb25-39"><a href="#cb25-39" aria-hidden="true" tabindex="-1"></a>        k3 <span class="op">=</span> <span class="va">self</span>.f(x <span class="op">+</span> <span class="fl">0.5</span> <span class="op">*</span> <span class="va">self</span>.Ts <span class="op">*</span> k2, u)</span>
+<span id="cb25-40"><a href="#cb25-40" aria-hidden="true" tabindex="-1"></a>        k4 <span class="op">=</span> <span class="va">self</span>.f(x <span class="op">+</span> <span class="va">self</span>.Ts <span class="op">*</span> k3, u)</span>
+<span id="cb25-41"><a href="#cb25-41" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.state <span class="op">=</span> x <span class="op">+</span> (<span class="va">self</span>.Ts <span class="op">/</span> <span class="fl">6.0</span>) <span class="op">*</span> (k1 <span class="op">+</span> <span class="fl">2.0</span> <span class="op">*</span> k2 <span class="op">+</span> <span class="fl">2.0</span> <span class="op">*</span> k3 <span class="op">+</span> k4)</span>
+<span id="cb25-42"><a href="#cb25-42" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">self</span>.h()</span></code></pre></div>
+<p>The parameter <code>alpha</code> sets the relative uncertainty in
+each nominal plant parameter. For example, when <span
+class="math inline">\(\alpha=0.2\)</span>, the scale factor is sampled
+from <span class="math inline">\([0.8,1.2]\)</span>, so the parameter
+varies by at most 20 percent. A seed can be supplied when creating the
+model to make the random values reproducible.</p>
+<h2 data-number="P.1.2" id="controller"><span class="header-section-number">P.1.2</span> Controller</h2>
+<p>The <code>SystemController</code> class implements the generic PID
+law in
+Equation <a href="#eq:python_PID_control" data-reference-type="eqref"
+data-reference="eq:python_PID_control"></a> using
+output measurements. It estimates <span
+class="math inline">\(\dot{y}\)</span> with a filtered finite
+difference, integrates the tracking error with the trapezoidal rule, and
+limits the control input. The controller returns both the input and the
+estimated state so that the simulation can record both histories.</p>
+<div class="sourceCode" id="cb26"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> SystemController:</span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;PID controller using measured output and a filtered derivative.&quot;&quot;&quot;</span></span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, sample_rate, kp<span class="op">=</span><span class="fl">1.0</span>, ki<span class="op">=</span><span class="fl">1.0</span>, kd<span class="op">=</span><span class="fl">1.0</span>, sigma<span class="op">=</span><span class="va">None</span>, limit<span class="op">=</span><span class="fl">1.0</span>):</span>
+<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.Ts <span class="op">=</span> sample_rate</span>
+<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.kp <span class="op">=</span> kp</span>
+<span id="cb26-10"><a href="#cb26-10" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.ki <span class="op">=</span> ki</span>
+<span id="cb26-11"><a href="#cb26-11" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.kd <span class="op">=</span> kd</span>
+<span id="cb26-12"><a href="#cb26-12" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.sigma <span class="op">=</span> <span class="fl">2.0</span> <span class="op">*</span> sample_rate <span class="cf">if</span> sigma <span class="kw">is</span> <span class="va">None</span> <span class="cf">else</span> sigma</span>
+<span id="cb26-13"><a href="#cb26-13" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.beta <span class="op">=</span> (<span class="fl">2.0</span> <span class="op">*</span> <span class="va">self</span>.sigma <span class="op">-</span> <span class="va">self</span>.Ts) <span class="op">/</span> (<span class="fl">2.0</span> <span class="op">*</span> <span class="va">self</span>.sigma <span class="op">+</span> <span class="va">self</span>.Ts)</span>
+<span id="cb26-14"><a href="#cb26-14" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.limit <span class="op">=</span> limit</span>
+<span id="cb26-15"><a href="#cb26-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-16"><a href="#cb26-16" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.integral <span class="op">=</span> <span class="fl">0.0</span></span>
+<span id="cb26-17"><a href="#cb26-17" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.error_prev <span class="op">=</span> <span class="fl">0.0</span></span>
+<span id="cb26-18"><a href="#cb26-18" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.y_prev <span class="op">=</span> <span class="fl">0.0</span></span>
+<span id="cb26-19"><a href="#cb26-19" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.ydot_estimate <span class="op">=</span> <span class="fl">0.0</span></span>
+<span id="cb26-20"><a href="#cb26-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-21"><a href="#cb26-21" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> update_with_state(<span class="va">self</span>, reference, state):</span>
+<span id="cb26-22"><a href="#cb26-22" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> <span class="pp">NotImplementedError</span>(<span class="st">&quot;This PID controller uses output measurements.&quot;</span>)</span>
+<span id="cb26-23"><a href="#cb26-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-24"><a href="#cb26-24" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> update_with_measurement(<span class="va">self</span>, reference, measurement):</span>
+<span id="cb26-25"><a href="#cb26-25" aria-hidden="true" tabindex="-1"></a>        <span class="co">&quot;&quot;&quot;Return the saturated PID input and estimated state.&quot;&quot;&quot;</span></span>
+<span id="cb26-26"><a href="#cb26-26" aria-hidden="true" tabindex="-1"></a>        reference <span class="op">=</span> <span class="bu">float</span>(np.asarray(reference).reshape(<span class="op">-</span><span class="dv">1</span>)[<span class="dv">0</span>])</span>
+<span id="cb26-27"><a href="#cb26-27" aria-hidden="true" tabindex="-1"></a>        y <span class="op">=</span> <span class="bu">float</span>(np.asarray(measurement).reshape(<span class="op">-</span><span class="dv">1</span>)[<span class="dv">0</span>])</span>
+<span id="cb26-28"><a href="#cb26-28" aria-hidden="true" tabindex="-1"></a>        error <span class="op">=</span> reference <span class="op">-</span> y</span>
+<span id="cb26-29"><a href="#cb26-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-30"><a href="#cb26-30" aria-hidden="true" tabindex="-1"></a>        ydot_raw <span class="op">=</span> (y <span class="op">-</span> <span class="va">self</span>.y_prev) <span class="op">/</span> <span class="va">self</span>.Ts</span>
+<span id="cb26-31"><a href="#cb26-31" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.ydot_estimate <span class="op">=</span> (</span>
+<span id="cb26-32"><a href="#cb26-32" aria-hidden="true" tabindex="-1"></a>            <span class="va">self</span>.beta <span class="op">*</span> <span class="va">self</span>.ydot_estimate <span class="op">+</span> (<span class="fl">1.0</span> <span class="op">-</span> <span class="va">self</span>.beta) <span class="op">*</span> ydot_raw</span>
+<span id="cb26-33"><a href="#cb26-33" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb26-34"><a href="#cb26-34" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.y_prev <span class="op">=</span> y</span>
+<span id="cb26-35"><a href="#cb26-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-36"><a href="#cb26-36" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.integral <span class="op">+=</span> <span class="fl">0.5</span> <span class="op">*</span> <span class="va">self</span>.Ts <span class="op">*</span> (error <span class="op">+</span> <span class="va">self</span>.error_prev)</span>
+<span id="cb26-37"><a href="#cb26-37" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.error_prev <span class="op">=</span> error</span>
+<span id="cb26-38"><a href="#cb26-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-39"><a href="#cb26-39" aria-hidden="true" tabindex="-1"></a>        u_unsaturated <span class="op">=</span> (</span>
+<span id="cb26-40"><a href="#cb26-40" aria-hidden="true" tabindex="-1"></a>            <span class="va">self</span>.kp <span class="op">*</span> error</span>
+<span id="cb26-41"><a href="#cb26-41" aria-hidden="true" tabindex="-1"></a>            <span class="op">+</span> <span class="va">self</span>.ki <span class="op">*</span> <span class="va">self</span>.integral</span>
+<span id="cb26-42"><a href="#cb26-42" aria-hidden="true" tabindex="-1"></a>            <span class="op">-</span> <span class="va">self</span>.kd <span class="op">*</span> <span class="va">self</span>.ydot_estimate</span>
+<span id="cb26-43"><a href="#cb26-43" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb26-44"><a href="#cb26-44" aria-hidden="true" tabindex="-1"></a>        u <span class="op">=</span> np.array([np.clip(u_unsaturated, <span class="op">-</span><span class="va">self</span>.limit, <span class="va">self</span>.limit)])</span>
+<span id="cb26-45"><a href="#cb26-45" aria-hidden="true" tabindex="-1"></a>        state_estimate <span class="op">=</span> np.array([y, <span class="va">self</span>.ydot_estimate])</span>
+<span id="cb26-46"><a href="#cb26-46" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> u, state_estimate</span></code></pre></div>
+<h2 data-number="P.1.3" id="signal-generator"><span class="header-section-number">P.1.3</span> Signal Generator</h2>
+<p>The <code>SignalGenerator</code> class supplies reference,
+disturbance, and noise signals. Each signal object stores its own
+amplitude, frequency, offset, and random-number generator.</p>
+<div class="sourceCode" id="cb27"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> SignalGenerator:</span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;Generate reference, disturbance, and noise signals.&quot;&quot;&quot;</span></span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, amplitude<span class="op">=</span><span class="fl">1.0</span>, frequency<span class="op">=</span><span class="fl">0.001</span>, y_offset<span class="op">=</span><span class="fl">0.0</span>, seed<span class="op">=</span><span class="va">None</span>):</span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.amplitude <span class="op">=</span> amplitude</span>
+<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.frequency <span class="op">=</span> frequency</span>
+<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.y_offset <span class="op">=</span> y_offset</span>
+<span id="cb27-11"><a href="#cb27-11" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.rng <span class="op">=</span> np.random.default_rng(seed)</span>
+<span id="cb27-12"><a href="#cb27-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-13"><a href="#cb27-13" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> square(<span class="va">self</span>, time):</span>
+<span id="cb27-14"><a href="#cb27-14" aria-hidden="true" tabindex="-1"></a>        period <span class="op">=</span> <span class="fl">1.0</span> <span class="op">/</span> <span class="va">self</span>.frequency</span>
+<span id="cb27-15"><a href="#cb27-15" aria-hidden="true" tabindex="-1"></a>        sign <span class="op">=</span> <span class="fl">1.0</span> <span class="cf">if</span> time <span class="op">%</span> period <span class="op">&lt;=</span> <span class="fl">0.5</span> <span class="op">*</span> period <span class="cf">else</span> <span class="op">-</span><span class="fl">1.0</span></span>
+<span id="cb27-16"><a href="#cb27-16" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">self</span>.y_offset <span class="op">+</span> sign <span class="op">*</span> <span class="va">self</span>.amplitude</span>
+<span id="cb27-17"><a href="#cb27-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-18"><a href="#cb27-18" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> sawtooth(<span class="va">self</span>, time):</span>
+<span id="cb27-19"><a href="#cb27-19" aria-hidden="true" tabindex="-1"></a>        half_period <span class="op">=</span> <span class="fl">0.5</span> <span class="op">/</span> <span class="va">self</span>.frequency</span>
+<span id="cb27-20"><a href="#cb27-20" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> (</span>
+<span id="cb27-21"><a href="#cb27-21" aria-hidden="true" tabindex="-1"></a>            <span class="fl">4.0</span> <span class="op">*</span> <span class="va">self</span>.amplitude <span class="op">*</span> <span class="va">self</span>.frequency <span class="op">*</span> (time <span class="op">%</span> half_period)</span>
+<span id="cb27-22"><a href="#cb27-22" aria-hidden="true" tabindex="-1"></a>            <span class="op">-</span> <span class="va">self</span>.amplitude</span>
+<span id="cb27-23"><a href="#cb27-23" aria-hidden="true" tabindex="-1"></a>            <span class="op">+</span> <span class="va">self</span>.y_offset</span>
+<span id="cb27-24"><a href="#cb27-24" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb27-25"><a href="#cb27-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-26"><a href="#cb27-26" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> step(<span class="va">self</span>, time):</span>
+<span id="cb27-27"><a href="#cb27-27" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">self</span>.y_offset <span class="op">+</span> (<span class="va">self</span>.amplitude <span class="cf">if</span> time <span class="op">&gt;=</span> <span class="fl">0.0</span> <span class="cf">else</span> <span class="fl">0.0</span>)</span>
+<span id="cb27-28"><a href="#cb27-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-29"><a href="#cb27-29" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> random(<span class="va">self</span>, _time):</span>
+<span id="cb27-30"><a href="#cb27-30" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">self</span>.rng.normal(<span class="va">self</span>.y_offset, <span class="va">self</span>.amplitude)</span>
+<span id="cb27-31"><a href="#cb27-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-32"><a href="#cb27-32" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> sin(<span class="va">self</span>, time):</span>
+<span id="cb27-33"><a href="#cb27-33" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> (</span>
+<span id="cb27-34"><a href="#cb27-34" aria-hidden="true" tabindex="-1"></a>            <span class="va">self</span>.amplitude <span class="op">*</span> np.sin(<span class="fl">2.0</span> <span class="op">*</span> np.pi <span class="op">*</span> <span class="va">self</span>.frequency <span class="op">*</span> time)</span>
+<span id="cb27-35"><a href="#cb27-35" aria-hidden="true" tabindex="-1"></a>            <span class="op">+</span> <span class="va">self</span>.y_offset</span>
+<span id="cb27-36"><a href="#cb27-36" aria-hidden="true" tabindex="-1"></a>        )</span></code></pre></div>
+<h2 data-number="P.1.4" id="simulation-and-visualization"><span class="header-section-number">P.1.4</span> Simulation and
+Visualization</h2>
+<p>The <code>run_simulation</code> function is the coordinator. At each
+sample it evaluates the reference, adds measurement noise, asks the
+controller for an input, advances the plant with the input disturbance,
+and records the state, estimate, reference, and control histories.
+Keeping this loop separate from the model and controller makes it easier
+to reuse those classes in another simulation.</p>
+<p>The <code>DataPlotter</code> class receives the completed histories
+and creates plots for the output and reference, the velocity and its
+estimate, and the control input.</p>
+<div class="sourceCode" id="cb28"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> DataPlotter:</span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;Plot the histories returned by the simulation runner.&quot;&quot;&quot;</span></span>
+<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-8"><a href="#cb28-8" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> plot(</span>
+<span id="cb28-9"><a href="#cb28-9" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>, time, reference_history, state_history, state_estimate_history,</span>
+<span id="cb28-10"><a href="#cb28-10" aria-hidden="true" tabindex="-1"></a>        control_history</span>
+<span id="cb28-11"><a href="#cb28-11" aria-hidden="true" tabindex="-1"></a>    ):</span>
+<span id="cb28-12"><a href="#cb28-12" aria-hidden="true" tabindex="-1"></a>        states <span class="op">=</span> np.asarray(state_history)</span>
+<span id="cb28-13"><a href="#cb28-13" aria-hidden="true" tabindex="-1"></a>        estimates <span class="op">=</span> np.asarray(state_estimate_history)</span>
+<span id="cb28-14"><a href="#cb28-14" aria-hidden="true" tabindex="-1"></a>        reference <span class="op">=</span> np.asarray(reference_history).reshape(<span class="op">-</span><span class="dv">1</span>)</span>
+<span id="cb28-15"><a href="#cb28-15" aria-hidden="true" tabindex="-1"></a>        control <span class="op">=</span> np.asarray(control_history).reshape(<span class="op">-</span><span class="dv">1</span>)</span>
+<span id="cb28-16"><a href="#cb28-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-17"><a href="#cb28-17" aria-hidden="true" tabindex="-1"></a>        figure, axes <span class="op">=</span> plt.subplots(<span class="dv">3</span>, <span class="dv">1</span>, sharex<span class="op">=</span><span class="va">True</span>, figsize<span class="op">=</span>(<span class="fl">7.0</span>, <span class="fl">6.0</span>))</span>
+<span id="cb28-18"><a href="#cb28-18" aria-hidden="true" tabindex="-1"></a>        axes[<span class="dv">0</span>].plot(time, reference, label<span class="op">=</span><span class="st">&quot;reference&quot;</span>)</span>
+<span id="cb28-19"><a href="#cb28-19" aria-hidden="true" tabindex="-1"></a>        axes[<span class="dv">0</span>].plot(time, states[:, <span class="dv">0</span>], label<span class="op">=</span><span class="st">&quot;output&quot;</span>)</span>
+<span id="cb28-20"><a href="#cb28-20" aria-hidden="true" tabindex="-1"></a>        axes[<span class="dv">0</span>].set_ylabel(<span class="st">&quot;y&quot;</span>)</span>
+<span id="cb28-21"><a href="#cb28-21" aria-hidden="true" tabindex="-1"></a>        axes[<span class="dv">0</span>].legend()</span>
+<span id="cb28-22"><a href="#cb28-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-23"><a href="#cb28-23" aria-hidden="true" tabindex="-1"></a>        axes[<span class="dv">1</span>].plot(time, states[:, <span class="dv">1</span>])</span>
+<span id="cb28-24"><a href="#cb28-24" aria-hidden="true" tabindex="-1"></a>        axes[<span class="dv">1</span>].plot(time, estimates[:, <span class="dv">1</span>], <span class="st">&quot;--&quot;</span>)</span>
+<span id="cb28-25"><a href="#cb28-25" aria-hidden="true" tabindex="-1"></a>        axes[<span class="dv">1</span>].set_ylabel(<span class="vs">r&quot;</span><span class="dv">$\d</span><span class="vs">ot{y}</span><span class="dv">$</span><span class="vs">&quot;</span>)</span>
+<span id="cb28-26"><a href="#cb28-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-27"><a href="#cb28-27" aria-hidden="true" tabindex="-1"></a>        axes[<span class="dv">2</span>].plot(time, control)</span>
+<span id="cb28-28"><a href="#cb28-28" aria-hidden="true" tabindex="-1"></a>        axes[<span class="dv">2</span>].set_ylabel(<span class="st">&quot;u&quot;</span>)</span>
+<span id="cb28-29"><a href="#cb28-29" aria-hidden="true" tabindex="-1"></a>        axes[<span class="dv">2</span>].set_xlabel(<span class="st">&quot;time (s)&quot;</span>)</span>
+<span id="cb28-30"><a href="#cb28-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-31"><a href="#cb28-31" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> axis <span class="kw">in</span> axes:</span>
+<span id="cb28-32"><a href="#cb28-32" aria-hidden="true" tabindex="-1"></a>            axis.grid(<span class="va">True</span>)</span>
+<span id="cb28-33"><a href="#cb28-33" aria-hidden="true" tabindex="-1"></a>        figure.tight_layout()</span>
+<span id="cb28-34"><a href="#cb28-34" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> figure, axes</span></code></pre></div>
+<h2 data-number="P.1.5" id="animation"><span class="header-section-number">P.1.5</span> Animation</h2>
+<p>The generic second-order simulation above has no physical animation.
+The following local example is separate and animates the inverted
+pendulum described in this section. It creates its plot objects once;
+each call to <code>update</code> moves the cart, rod, and bob to match
+the pendulum state <span class="math inline">\((z,\theta)\)</span>.</p>
+<figure id="fig:python-animation-pendulum">
+<img loading="lazy" width="802" height="627" src="app_python/figures/animation-pendulum.png"
+style="width:60.0%"
+alt="Geometry used by the inverted-pendulum animation example." />
+<figcaption aria-hidden="true"><span class="fig-number">Figure 1.2. </span>Geometry used by the inverted-pendulum
+animation example.</figcaption>
+</figure>
+<div class="sourceCode" id="cb29"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> math</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.patches <span class="im">as</span> patches</span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> PendulumAnimator:</span>
+<span id="cb29-8"><a href="#cb29-8" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;Draw and update an inverted-pendulum configuration from its state.&quot;&quot;&quot;</span></span>
+<span id="cb29-9"><a href="#cb29-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-10"><a href="#cb29-10" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, length<span class="op">=</span><span class="fl">1.0</span>, cart_width<span class="op">=</span><span class="fl">0.5</span>, cart_height<span class="op">=</span><span class="fl">0.15</span>, gap<span class="op">=</span><span class="fl">0.01</span>):</span>
+<span id="cb29-11"><a href="#cb29-11" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.length <span class="op">=</span> length</span>
+<span id="cb29-12"><a href="#cb29-12" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.cart_width <span class="op">=</span> cart_width</span>
+<span id="cb29-13"><a href="#cb29-13" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.cart_height <span class="op">=</span> cart_height</span>
+<span id="cb29-14"><a href="#cb29-14" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.gap <span class="op">=</span> gap</span>
+<span id="cb29-15"><a href="#cb29-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-16"><a href="#cb29-16" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.figure, <span class="va">self</span>.axes <span class="op">=</span> plt.subplots()</span>
+<span id="cb29-17"><a href="#cb29-17" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.axes.set_xlim(<span class="op">-</span><span class="fl">3.0</span> <span class="op">*</span> length, <span class="fl">3.0</span> <span class="op">*</span> length)</span>
+<span id="cb29-18"><a href="#cb29-18" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.axes.set_ylim(<span class="op">-</span><span class="fl">0.1</span>, <span class="fl">3.0</span> <span class="op">*</span> length)</span>
+<span id="cb29-19"><a href="#cb29-19" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.axes.set_aspect(<span class="st">&quot;equal&quot;</span>, adjustable<span class="op">=</span><span class="st">&quot;box&quot;</span>)</span>
+<span id="cb29-20"><a href="#cb29-20" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.axes.grid(<span class="va">True</span>)</span>
+<span id="cb29-21"><a href="#cb29-21" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.axes.plot([<span class="op">-</span><span class="fl">3.0</span> <span class="op">*</span> length, <span class="fl">3.0</span> <span class="op">*</span> length], [<span class="fl">0.0</span>, <span class="fl">0.0</span>], <span class="st">&quot;k--&quot;</span>)</span>
+<span id="cb29-22"><a href="#cb29-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-23"><a href="#cb29-23" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.cart <span class="op">=</span> patches.Rectangle(</span>
+<span id="cb29-24"><a href="#cb29-24" aria-hidden="true" tabindex="-1"></a>            (<span class="fl">0.0</span>, gap), cart_width, cart_height, facecolor<span class="op">=</span><span class="st">&quot;tab:blue&quot;</span></span>
+<span id="cb29-25"><a href="#cb29-25" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb29-26"><a href="#cb29-26" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.axes.add_patch(<span class="va">self</span>.cart)</span>
+<span id="cb29-27"><a href="#cb29-27" aria-hidden="true" tabindex="-1"></a>        (<span class="va">self</span>.rod,) <span class="op">=</span> <span class="va">self</span>.axes.plot([], [], linewidth<span class="op">=</span><span class="fl">2.0</span>, color<span class="op">=</span><span class="st">&quot;tab:blue&quot;</span>)</span>
+<span id="cb29-28"><a href="#cb29-28" aria-hidden="true" tabindex="-1"></a>        (<span class="va">self</span>.bob,) <span class="op">=</span> <span class="va">self</span>.axes.plot([], [], <span class="st">&quot;o&quot;</span>, markersize<span class="op">=</span><span class="dv">10</span>, color<span class="op">=</span><span class="st">&quot;tab:blue&quot;</span>)</span>
+<span id="cb29-29"><a href="#cb29-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-30"><a href="#cb29-30" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> update(<span class="va">self</span>, state):</span>
+<span id="cb29-31"><a href="#cb29-31" aria-hidden="true" tabindex="-1"></a>        <span class="co">&quot;&quot;&quot;Update the cart, rod, and bob from state [z, theta, ...].&quot;&quot;&quot;</span></span>
+<span id="cb29-32"><a href="#cb29-32" aria-hidden="true" tabindex="-1"></a>        z, theta <span class="op">=</span> state[<span class="dv">0</span>], state[<span class="dv">1</span>]</span>
+<span id="cb29-33"><a href="#cb29-33" aria-hidden="true" tabindex="-1"></a>        bottom <span class="op">=</span> <span class="va">self</span>.gap <span class="op">+</span> <span class="va">self</span>.cart_height</span>
+<span id="cb29-34"><a href="#cb29-34" aria-hidden="true" tabindex="-1"></a>        bob_x <span class="op">=</span> z <span class="op">+</span> <span class="va">self</span>.length <span class="op">*</span> math.sin(theta)</span>
+<span id="cb29-35"><a href="#cb29-35" aria-hidden="true" tabindex="-1"></a>        bob_y <span class="op">=</span> bottom <span class="op">+</span> <span class="va">self</span>.length <span class="op">*</span> math.cos(theta)</span>
+<span id="cb29-36"><a href="#cb29-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-37"><a href="#cb29-37" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.cart.set_xy((z <span class="op">-</span> <span class="fl">0.5</span> <span class="op">*</span> <span class="va">self</span>.cart_width, <span class="va">self</span>.gap))</span>
+<span id="cb29-38"><a href="#cb29-38" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.rod.set_data([z, bob_x], [bottom, bob_y])</span>
+<span id="cb29-39"><a href="#cb29-39" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.bob.set_data([bob_x], [bob_y])</span>
+<span id="cb29-40"><a href="#cb29-40" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">self</span>.cart, <span class="va">self</span>.rod, <span class="va">self</span>.bob</span></code></pre></div>
+<nav class="chapter-nav" aria-label="Chapter"><a class="chapter-nav-prev" href="chapter-appendices.html" rel="prev"><span class="chapter-nav-dir">Previous</span><span class="chapter-nav-title">Appendices</span></a><a class="chapter-nav-next" href="chapter-simulating-control-systems-using-matlab.html" rel="next"><span class="chapter-nav-dir">Next</span><span class="chapter-nav-title">P.2 Simulating Control Systems Using MATLAB</span></a></nav><footer class="site-footer"><a class="back-to-top" href="#top">Back to top</a></footer></main></div>  <script src="web/book.js?v=20260613c"></script>
+</body>
+</html>
